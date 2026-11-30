@@ -22,11 +22,17 @@ from bs4 import BeautifulSoup
 # 關鍵字不分英文大小寫
 TARGETS = [
     {
-        "name": "範例公告",
-        "url": "https://example.com/news",
-        "selector": "ul.news-list li a",
-        "include": ["獎學金", "研究生", "口試"],
-        "exclude": ["已截止"],
+        "name": "屏東客運",
+        "url": "https://www.ptbus.com.tw/news_list/0/1",
+        "selector": "a.news-area__title-link",
+        # 「～)」的全形、半形寫法都算，例如「(12/1～)」「(12/1~)」
+        "include": ["～)", "～）", "~)", "~）", "〜)", "〜）"],
+    },
+    {
+        "name": "嘉義縣公車處",
+        "url": "https://bus.cyhg.gov.tw/News.aspx?n=4433&sms=17617",
+        "selector": "td.CCMS_jGridView_td_Class_0 a",
+        "include": ["調整"],
     },
     # 可繼續新增，例如：
     # {"name": "系網", "url": "https://...", "selector": "..."},
